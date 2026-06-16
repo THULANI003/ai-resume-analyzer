@@ -1,5 +1,4 @@
-// App.jsx is the "parent" component
-// It holds all the state and passes data down to children
+
 
 import { useState, useRef } from "react";
 import FileUpload from "./components/FileUpload";
@@ -16,15 +15,13 @@ function App() {
   const [loading, setLoading]       = useState(false);
   const [error, setError]           = useState("");
 
-  // Ref-based lock — prevents duplicate requests from double-clicks
-  // or React Strict Mode double-invocations. useRef doesn't cause
-  // re-renders, which is exactly right for a mutex.
+
   const isRequestingRef = useRef(false);
 
   async function handleAnalyze() {
-    if (isRequestingRef.current) return; // already in flight → bail
+    if (isRequestingRef.current) return; 
 
-    isRequestingRef.current = true; // acquire lock
+    isRequestingRef.current = true; 
     setLoading(true);
     setError("");
     setResults(null);
@@ -36,7 +33,7 @@ function App() {
       setError(err.message || "Something went wrong. Try again.");
       console.error(err);
     } finally {
-      // Always release — whether success, error, or thrown exception
+      
       setLoading(false);
       isRequestingRef.current = false;
     }
