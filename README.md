@@ -158,4 +158,4 @@ The API key is stored in `.env`, which is listed in `.gitignore` and never pushe
 
 ## 👨‍💻 Author
 
-Built as a standout AI-powered internship portfolio project.
+Built by Thulani Ransadi.
